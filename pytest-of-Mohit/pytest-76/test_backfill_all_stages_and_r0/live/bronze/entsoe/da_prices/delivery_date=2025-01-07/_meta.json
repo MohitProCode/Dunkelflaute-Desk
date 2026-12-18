@@ -1,0 +1,31 @@
+{
+  "code_version": "0.1.0",
+  "columns": [
+    "valid_time",
+    "valid_end",
+    "as_of_time",
+    "value",
+    "value_type",
+    "series_metadata"
+  ],
+  "ingested_at": "2026-12-18T13:06:46.781886+00:00",
+  "partition": {
+    "delivery_date": "2025-01-07"
+  },
+  "request_params": {
+    "contract_MarketAgreement.type": "A01",
+    "day": "2025-01-07",
+    "documentType": "A44",
+    "in_Domain": "10Y1001A1001A82H",
+    "out_Domain": "10Y1001A1001A82H",
+    "periodEnd": "202501072300",
+    "periodStart": "202501062300",
+    "securityToken": "***REDACTED***",
+    "span": "2025-01-06/2025-01-07"
+  },
+  "rows": 24,
+  "sha256": "7c9375315f9d29500f475c1bb81b8c993a2e40d922e2e4add50116d0ec52a359",
+  "source": "entsoe",
+  "source_url": "https://web-api.tp.entsoe.eu/api",
+  "table": "da_prices"
+}

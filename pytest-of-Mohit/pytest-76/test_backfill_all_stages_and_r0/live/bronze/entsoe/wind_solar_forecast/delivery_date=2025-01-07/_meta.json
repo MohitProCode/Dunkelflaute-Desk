@@ -1,0 +1,30 @@
+{
+  "code_version": "0.1.0",
+  "columns": [
+    "valid_time",
+    "valid_end",
+    "as_of_time",
+    "value",
+    "value_type",
+    "series_metadata"
+  ],
+  "ingested_at": "2026-12-18T13:06:46.880204+00:00",
+  "partition": {
+    "delivery_date": "2025-01-07"
+  },
+  "request_params": {
+    "day": "2025-01-07",
+    "documentType": "A69",
+    "in_Domain": "10Y1001A1001A82H",
+    "periodEnd": "202501072300",
+    "periodStart": "202501062300",
+    "processType": "A01",
+    "securityToken": "***REDACTED***",
+    "span": "2025-01-06/2025-01-07"
+  },
+  "rows": 24,
+  "sha256": "68a654e6ddd2e71072b79c3056f045ea0b1dd664dc00bcf9b3df9f163bb9a42a",
+  "source": "entsoe",
+  "source_url": "https://web-api.tp.entsoe.eu/api",
+  "table": "wind_solar_forecast"
+}

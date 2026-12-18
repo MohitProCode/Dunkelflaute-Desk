@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: gold_hourly
+    columns:
+      - name: hour_utc
+        tests: [unique, not_null]
+
+  - name: gold_weather_hourly
+    # value is nullable by design: JSON nulls from the API ride through as NULL.
+    columns:
+      - name: hour_utc
+        tests: [not_null]
+
+  - name: gold_fundamentals_daily
+    columns:
+      - name: gas_day
+        tests: [unique, not_null]
+
+  - name: gold_spark_spread
+    columns:
+      - name: hour_utc
+        tests: [unique, not_null]
+      - name: price_provenance
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["CSV"]
+
+  - name: gold_spark_spread_proxy
+    columns:
+      - name: hour_utc
+        tests: [unique, not_null]
+      - name: price_provenance
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["PROXY_CONSTANT"]

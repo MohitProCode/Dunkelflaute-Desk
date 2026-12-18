@@ -1,0 +1,29 @@
+{
+  "code_version": "0.1.0",
+  "columns": [
+    "valid_time",
+    "valid_end",
+    "as_of_time",
+    "gas_day",
+    "scope",
+    "full_pct",
+    "gas_in_storage",
+    "working_gas_volume",
+    "injection",
+    "withdrawal"
+  ],
+  "ingested_at": "2026-12-18T13:06:46.943322+00:00",
+  "partition": {
+    "gas_day": "2025-01-06"
+  },
+  "request_params": {
+    "day": "2025-01-06",
+    "scopes": "country:DE,eu",
+    "span": "2025-01-06/2025-01-07"
+  },
+  "rows": 2,
+  "sha256": "a9a46968e6f19f5ac2737ea93ef891227aa9635685ca6e9f4a98bb3f52892f35",
+  "source": "agsi",
+  "source_url": "https://agsi.gie.eu/api",
+  "table": "storage"
+}

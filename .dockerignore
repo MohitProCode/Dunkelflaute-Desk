@@ -1,0 +1,25 @@
+# Keep the Render build context small; the disk holds all runtime data.
+.venv/
+.venv-dbt/
+.uv-cache/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.git/
+dashboard/node_modules/
+dashboard/dist/
+dashboard/public/data/
+data-live/
+results/
+results-live/
+dbt/target/
+dbt/logs/
+.dagster/
+# Synthetic data stays out; the committed price legs must stay in (negations
+# work because data/ itself is never excluded, only its children).
+data/*
+!data/live/
+data/live/*
+!data/live/ttf_eua.csv
+!data/live/SOURCES.md

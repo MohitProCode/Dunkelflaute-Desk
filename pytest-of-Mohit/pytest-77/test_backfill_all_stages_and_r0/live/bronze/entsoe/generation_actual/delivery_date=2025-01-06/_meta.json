@@ -1,0 +1,30 @@
+{
+  "code_version": "0.1.0",
+  "columns": [
+    "valid_time",
+    "valid_end",
+    "as_of_time",
+    "value",
+    "value_type",
+    "series_metadata"
+  ],
+  "ingested_at": "2026-12-18T13:07:48.390064+00:00",
+  "partition": {
+    "delivery_date": "2025-01-06"
+  },
+  "request_params": {
+    "day": "2025-01-06",
+    "documentType": "A75",
+    "in_Domain": "10Y1001A1001A82H",
+    "periodEnd": "202501062300",
+    "periodStart": "202501052300",
+    "processType": "A16",
+    "securityToken": "***REDACTED***",
+    "span": "2025-01-06/2025-01-07"
+  },
+  "rows": 24,
+  "sha256": "31fe3e471d87d78d558c40bdeefe38445f43de0a8c8ca443592e5a5559549491",
+  "source": "entsoe",
+  "source_url": "https://web-api.tp.entsoe.eu/api",
+  "table": "generation_actual"
+}

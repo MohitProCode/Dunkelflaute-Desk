@@ -1,0 +1,27 @@
+# Render blueprint: one web service + persistent disk (see docs/DEPLOY.md).
+# Render injects PORT itself; the service must stay on a paid plan so the
+# scheduler never spins down.
+services:
+  - type: web
+    name: dunkelflaute-desk
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /healthz
+    disk:
+      name: desk-data
+      mountPath: /var/desk-data
+      sizeGB: 5
+    envVars:
+      - key: DATA_DIR
+        value: /var/desk-data/data-live
+      - key: RESULTS_DIR
+        value: /var/desk-data/results-live
+      - key: DDESK_ENTSOE_API_KEY
+        sync: false
+      - key: DDESK_AGSI_API_KEY
+        sync: false
+      - key: DDESK_PRICE_CSV_PATH
+        value: /app/data/live/ttf_eua.csv
+      - key: REFRESH_TOKEN
+        generateValue: true

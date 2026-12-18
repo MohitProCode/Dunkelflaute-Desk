@@ -1,0 +1,25 @@
+{
+  "code_version": "0.1.0",
+  "columns": [
+    "valid_time",
+    "as_of_time",
+    "commodity",
+    "price",
+    "currency",
+    "unit",
+    "provenance"
+  ],
+  "ingested_at": "2026-12-18T13:06:46.989171+00:00",
+  "partition": {
+    "history": "full"
+  },
+  "request_params": {
+    "is_proxy": "False",
+    "provider": "csv:D:\\Real-Projects\\dunkelflaute-desk\\pytest-of-Mohit\\pytest-76\\test_backfill_all_stages_and_r0\\prices.csv"
+  },
+  "rows": 2,
+  "sha256": "20abdea21fafed256daa0b52ab8a5b12598094cc1b9acc53932f7035069f1f16",
+  "source": "prices",
+  "source_url": null,
+  "table": "ttf_eua"
+}

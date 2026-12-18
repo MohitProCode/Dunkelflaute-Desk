@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtualenvs
+.venv/
+.venv-dbt/
+venv/
+pip-build-env-*/
+
+# Environment / secrets
+.env
+
+# Data (local, large, reproducible via ingestion)
+data/
+*.duckdb
+*.duckdb.wal
+*.parquet
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.uv-cache/
+.ipynb_checkpoints/
+
+# dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+
+# Dagster
+.dagster/
+
+# Dashboard (React): deps, build output, generated data bundle
+dashboard/node_modules/
+dashboard/dist/
+dashboard/public/data/
+.npm-cache/
+
+# Generated results (reproducible via make pipeline)
+results/
+results-live/
+
+# Live ingestion root (reproducible via make pipeline-live, needs API keys)
+data-live/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

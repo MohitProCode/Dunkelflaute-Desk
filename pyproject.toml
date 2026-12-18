@@ -1,0 +1,94 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dunkelflaute-desk"
+version = "0.1.0"
+description = "Point-in-time weather-to-power research platform for the DE-LU bidding zone."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "dunkelflaute-desk" }]
+dependencies = [
+    "pandas>=2.2.0",
+    "pyarrow>=15.0.0",
+    "duckdb>=0.10.0",
+    "python-dotenv>=1.0.0",
+    "requests>=2.31.0",
+    "matplotlib>=3.8.0",
+    "pydantic>=2.0.0",
+]
+
+[project.optional-dependencies]
+orch = [
+    "dagster>=1.7.0",
+    "dbt-duckdb>=1.7.0",
+]
+ml = [
+    "lightgbm>=4.3.0",
+    "scikit-learn>=1.4.0",
+    "statsmodels>=0.14.0",
+    "pandera>=0.20.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.4.0",
+    "mypy>=1.9.0",
+    "pandas-stubs>=2.2.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["common", "ingestion", "research", "models", "agent"]
+
+[tool.hatch.build.targets.sdist]
+include = ["common", "ingestion", "research", "models", "agent", "dbt", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = ["pip-build-env-*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "N"]
+# UP017 (datetime.UTC): timezone.utc works on 3.10+ and keeps local runs working
+# where only 3.10 is installed; datetime.UTC is 3.11-only.
+ignore = ["N818", "UP017"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["common", "ingestion", "research", "models", "agent", "deploy"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_unused_configs = true
+show_error_codes = true
+
+[[tool.mypy.overrides]]
+module = ["common.*", "ingestion.*", "models.*", "agent.*", "research.*", "deploy.*"]
+strict = true
+
+# pyarrow ships no type stubs; bronze treats its API as untyped but keeps
+# strict checking on everything else in the module.
+[[tool.mypy.overrides]]
+module = ["pyarrow.*"]
+ignore_missing_imports = true
+
+# sklearn and statsmodels ship no py.typed marker; their APIs are used in
+# narrow, test-covered ways (OLS fits), so the imports stay unchecked while
+# everything else in the importing modules stays strict.
+[[tool.mypy.overrides]]
+module = ["sklearn.*", "statsmodels", "statsmodels.*"]
+ignore_missing_imports = true
+
+# Dagster compares @asset annotations by runtime identity, so assets.py must
+# use the bare MaterializeResult class (a parameterized generic breaks
+# decoration). Everything else in the module stays strict.
+[[tool.mypy.overrides]]
+module = ["ingestion.assets"]
+strict = true
+disallow_any_generics = false

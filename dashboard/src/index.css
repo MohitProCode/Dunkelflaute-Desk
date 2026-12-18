@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+body {
+  background-color: var(--color-neutral-950);
+  color: var(--color-neutral-200);
+}
+
+::selection {
+  background-color: var(--color-amber-400);
+  color: var(--color-neutral-950);
+}
+
+/* Market-data ticker: two identical lists, seamless -50% loop. */
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: desk-ticker 60s linear infinite;
+}
+
+@keyframes desk-ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}
+
+/* Thin terminal scrollbars. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-neutral-700) transparent;
+}

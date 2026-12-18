@@ -1,0 +1,22 @@
+{
+  "page": 1,
+  "data": [
+    {
+      "gasDayStart": "2025-01-16",
+      "gasInStorage": 150.5,
+      "full": 62.4,
+      "injection": 120.0,
+      "withdrawal": 4800.5,
+      "workingGasVolume": 241.2,
+      "info": "synthetic"
+    },
+    {
+      "gasDayStart": "2025-01-15",
+      "gasInStorage": 152.1,
+      "full": 63.0,
+      "injection": 110.0,
+      "withdrawal": 4700.0,
+      "workingGasVolume": 241.2
+    }
+  ]
+}

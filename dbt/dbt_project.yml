@@ -1,0 +1,21 @@
+name: dunkelflaute_desk
+version: 1.0.0
+config-version: 2
+profile: dunkelflaute_desk
+model-paths: ["models"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages", "logs"]
+
+vars:
+  # Bronze root, relative to the directory dbt runs from (repo root via make).
+  bronze_root: "data/bronze"
+  # Clean spark spread parameters (overridable per run).
+  eta: 0.55
+  ef: 0.37
+
+models:
+  dunkelflaute_desk:
+    silver:
+      +materialized: table
+    gold:
+      +materialized: table

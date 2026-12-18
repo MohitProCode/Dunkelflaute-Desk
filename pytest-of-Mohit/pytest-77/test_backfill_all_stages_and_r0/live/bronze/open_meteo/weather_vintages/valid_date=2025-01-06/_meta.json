@@ -1,0 +1,27 @@
+{
+  "code_version": "0.1.0",
+  "columns": [
+    "valid_time",
+    "valid_end",
+    "as_of_time",
+    "location",
+    "variable",
+    "lead_days",
+    "value"
+  ],
+  "ingested_at": "2026-12-18T13:07:48.477708+00:00",
+  "partition": {
+    "valid_date": "2025-01-06"
+  },
+  "request_params": {
+    "day": "2025-01-06",
+    "locations": "central,north,south",
+    "model": "default",
+    "span": "2025-01-06/2025-01-07"
+  },
+  "rows": 3,
+  "sha256": "82908c6455afcb3f8afca6bcc06c6efbbfd6f8567ce0606eefad1563f7b601f1",
+  "source": "open_meteo",
+  "source_url": "https://api.open-meteo.com/v1/forecast",
+  "table": "weather_vintages"
+}

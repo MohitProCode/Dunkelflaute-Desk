@@ -1,0 +1,148 @@
+version: 2
+
+models:
+  - name: silver_entsoe_da_prices
+    columns:
+      - name: bkey
+        tests: [unique, not_null]
+      - name: valid_time
+        tests: [not_null]
+      - name: as_of_time
+        tests: [not_null]
+      - name: price_eur_mwh
+        tests: [not_null]
+      - name: auction_position
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["1", "2"]
+
+  - name: silver_entsoe_load_actual
+    columns:
+      - name: bkey
+        tests: [unique, not_null]
+      - name: valid_time
+        tests: [not_null]
+      - name: as_of_time
+        tests: [not_null]
+      - name: load_gw
+        tests: [not_null]
+
+  - name: silver_entsoe_load_forecast
+    columns:
+      - name: bkey
+        tests: [unique, not_null]
+      - name: valid_time
+        tests: [not_null]
+      - name: as_of_time
+        tests: [not_null]
+      - name: load_fc_gw
+        tests: [not_null]
+
+  - name: silver_entsoe_wind_solar_forecast
+    columns:
+      - name: bkey
+        tests: [unique, not_null]
+      - name: valid_time
+        tests: [not_null]
+      - name: as_of_time
+        tests: [not_null]
+      - name: value_gw
+        tests: [not_null]
+      - name: fuel
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["B16", "B18", "B19"]
+      - name: direction
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["in", "out"]
+
+  - name: silver_entsoe_generation_actual
+    columns:
+      - name: bkey
+        tests: [unique, not_null]
+      - name: valid_time
+        tests: [not_null]
+      - name: as_of_time
+        tests: [not_null]
+      - name: value_gw
+        tests: [not_null]
+      - name: fuel
+        tests:
+          - accepted_values:
+              arguments:
+                # Full A75 psrType enumeration observed for DE-LU (Dec 2024 -
+                # Dec 2026). A new code fails loudly by design: decide in gold
+                # whether it counts as generation before widening this list.
+                values: ["B01", "B02", "B03", "B04", "B05", "B06", "B09", "B10",
+                  "B11", "B12", "B15", "B16", "B17", "B18", "B19", "B20"]
+      - name: direction
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["in", "out"]
+
+  - name: silver_weather_vintages
+    columns:
+      - name: bkey
+        tests: [unique, not_null]
+      - name: valid_time
+        tests: [not_null]
+      - name: as_of_time
+        tests: [not_null]
+      - name: variable
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["temperature_2m", "wind_speed_100m", "shortwave_radiation"]
+      - name: lead_days
+        tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1, 2]
+
+  - name: silver_gas_storage
+    columns:
+      - name: bkey
+        tests: [unique, not_null]
+      - name: valid_time
+        tests: [not_null]
+      - name: as_of_time
+        tests: [not_null]
+      - name: full_pct
+        tests: [not_null]
+      - name: scope
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["country:DE", "eu"]
+
+  - name: silver_ttf_eua
+    columns:
+      - name: bkey
+        tests: [unique, not_null]
+      - name: valid_time
+        tests: [not_null]
+      - name: as_of_time
+        tests: [not_null]
+      - name: price
+        tests: [not_null]
+      - name: commodity
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["TTF", "EUA"]
+
+  - name: silver_ttf_eua_proxy
+    columns:
+      - name: bkey
+        tests: [unique, not_null]
+      - name: valid_time
+        tests: [not_null]
+      - name: as_of_time
+        tests: [not_null]
+      - name: price
+        tests: [not_null]

@@ -1,0 +1,20 @@
+{
+  "code_version": "test",
+  "columns": [
+    "valid_time",
+    "as_of_time",
+    "value"
+  ],
+  "ingested_at": "2025-06-01T12:00:00+00:00",
+  "partition": {
+    "delivery_date": "2025-01-06"
+  },
+  "request_params": {
+    "documentType": "A44"
+  },
+  "rows": 0,
+  "sha256": "5eca4de622ff2c53215733f7333f72dc798e1afcc8a15832990b5bbc1c8ac29d",
+  "source": "entsoe",
+  "source_url": "https://example.com/api",
+  "table": "da_prices"
+}

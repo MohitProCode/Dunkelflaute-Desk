@@ -1,0 +1,15 @@
+# Local dbt profile (dev-only). CI overrides with --profiles-dir dbt for `dbt parse`.
+# `dev` builds the synthetic warehouse; `live` builds the live-ingestion one
+# (see `make pipeline-live`). Both take --vars '{"bronze_root": "..."}'.
+dunkelflaute_desk:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      # Resolved relative to the directory dbt runs from (repo root via make).
+      path: data/desk.duckdb
+      threads: 4
+    live:
+      type: duckdb
+      path: data-live/desk.duckdb
+      threads: 4

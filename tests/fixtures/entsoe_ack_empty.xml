@@ -1,0 +1,9 @@
+<Acknowledgement_MarketDocument xmlns="urn:iec62325.351:tc57wg16:451-1:acknowledgementdocument:7:0">
+  <mRID>fixture-ack</mRID>
+  <revisionNumber>1</revisionNumber>
+  <type>A08</type>
+  <Reason>
+    <code>999</code>
+    <text>No matching data found</text>
+  </Reason>
+</Acknowledgement_MarketDocument>
